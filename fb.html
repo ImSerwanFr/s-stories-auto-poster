@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>S-Stories Auto Poster login</title><style>body{font:17px/1.6 system-ui,sans-serif;max-width:40em;margin:8vh auto;padding:0 20px;color-scheme:light dark}</style></head><body>
+<p id="t">Taking you back to the Auto Poster on this computer...</p>
+<script>
+// Hands the Facebook login answer to the Auto Poster on the same computer. Nothing is stored or sent anywhere else.
+const q = new URLSearchParams(location.search), out = new URLSearchParams();
+for (const k of ["code", "state", "error", "error_reason", "error_description"]) if (q.has(k)) out.set(k, q.get(k));
+history.replaceState(null, "", location.pathname);
+if (q.has("code") || q.has("error")) location.replace("http://localhost:4870/fb?" + out);
+else document.getElementById("t").textContent = "This page is only used while connecting the Auto Poster to Facebook.";
+</script></body></html>
